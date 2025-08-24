@@ -3,4 +3,4 @@ wave==0.0.2
 python-dotenv==1.0.1
 openai==1.61.1
 playsound==1.2.2
-pydantic==2.6.1
+pydantic>=2.9,<3
