@@ -64,7 +64,13 @@ def record_audio() -> Optional[str]:
             
         return filename
         
+    except Exception as exc:
+        print("Audio input unavailable:", exc)
+        return None
     finally:
-        audio.terminate()
+        try:
+            audio.terminate()
+        except Exception:
+            pass
         
     return None

@@ -19,17 +19,19 @@ while True:
     } if not os.path.exists("memory.json") else json.load(open("memory.json"))
 
     filename_audio = record_audio()
-
-    audio_file = open(filename_audio, "rb")
-    transcription = client.audio.transcriptions.create(
-        model="whisper-1", 
-        file=audio_file,
-        language="pt"
-    )
-
-    os.remove(filename_audio)
-
-    text = transcription.text
+    text = None
+    if filename_audio:
+        audio_file = open(filename_audio, "rb")
+        transcription = client.audio.transcriptions.create(
+            model="whisper-1", 
+            file=audio_file,
+            language="pt"
+        )
+        os.remove(filename_audio)
+        text = transcription.text
+    else:
+        # Fallback to TEXT_INPUT env or prompt user
+        text = os.getenv("TEXT_INPUT") or input("Sem microfone. Digite sua mensagem: ")
 
     print(text)
 
